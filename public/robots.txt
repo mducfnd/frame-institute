@@ -1,0 +1,7 @@
+# frame.institute
+# The Companion is for FRAME participants only: keep it out of search engines and AI crawlers
+# (all well-behaved crawlers, including AI training bots such as GPTBot, ClaudeBot and CCBot, follow this).
+User-agent: *
+Disallow: /companion
+Disallow: /companion-access
+Disallow: /home-v1

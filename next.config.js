@@ -10,6 +10,12 @@ const nextConfig = {
         ],
       },
       {
+        source: '/companion-access',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
         // the previous homepage, kept reachable for reference but out of search results
         source: '/home-v1',
         headers: [
