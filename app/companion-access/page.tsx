@@ -11,7 +11,7 @@ const CSS = `
   .ca-card { width: min(100%, 520px); border: 1px solid #D9D5CC; border-radius: 24px; background: #FBFAF7;
     padding: clamp(30px, 4vw, 52px); box-sizing: border-box; }
   .ca-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-  .ca-a { flex: none; width: clamp(68px, 8vw, 104px); height: auto; overflow: visible; margin-bottom: 4px; }
+  .ca-a { flex: none; width: clamp(96px, 11vw, 136px); height: auto; overflow: visible; margin-bottom: 4px; }
   .ca-a .k { stroke: #FBFAF7; stroke-width: 54; }
   .ca-a .l, .ca-a .w { stroke-width: 15; }
   .ca-a .k, .ca-a .l { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: caDraw 1.5s cubic-bezier(.6,0,.2,1) forwards paused; }
