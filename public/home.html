@@ -587,6 +587,11 @@ function onScroll(){
   const pastHero=y>40; document.getElementById('replay').style.opacity=pastHero?0:''; document.getElementById('replay').style.pointerEvents=pastHero?'none':'';
   drawS3(r3);
   const fr=sm(clamp((y-S3-3.65*innerHeight)/(.9*innerHeight)));   /* footer rises over the light ground */
+  /* as the footer rises, the statement dissolves: it softens, lifts a little and fades, in step with the footer */
+  const s3t=document.getElementById('s3t');
+  s3t.style.opacity=fr>0?(1-fr).toFixed(3):'';
+  s3t.style.filter=fr>0?`blur(${(fr*16).toFixed(1)}px)`:'';
+  s3t.style.transform=fr>0?`translateY(${(-fr*6).toFixed(2)}vh)`:'';
   foot.style.transform=`translateY(${((1-fr)*100).toFixed(2)}%)`; foot.style.pointerEvents=fr>.9?'auto':'none'; footA(fr>.75?true:fr<.2?false:fOn);
   document.querySelector('.chrome').style.opacity=pastHero?0:''; document.querySelector('.chrome').style.pointerEvents=pastHero?'none':'';
   words.style.pointerEvents=p>=1?'auto':'none';
