@@ -48,6 +48,14 @@ const nextConfig = {
         destination: 'https://us06web.zoom.us/j/6268911004?pwd=RWUxR2VrMmk0QVBxNFBRajJkNG05Zz09',
         permanent: false,
       },
+      // FRAME booking links → Cal.com. Temporary redirects, so a destination can change later without
+      // browsers holding on to the old one.
+      { source: '/book/discovery',       destination: 'https://cal.com/frame-institute/discovery',           permanent: false },
+      { source: '/book/assessment',      destination: 'https://cal.com/frame-institute/frame-90',            permanent: false },
+      { source: '/book/assessment-2',    destination: 'https://cal.com/frame-institute/frame-60',            permanent: false },
+      { source: '/book/profile-review',  destination: 'https://cal.com/frame-institute/profile-review',      permanent: false },
+      { source: '/book/calibration',     destination: 'https://cal.com/frame-institute/profile-calibration', permanent: false },
+      { source: '/book/kickoff',         destination: 'https://cal.com/frame-institute/kickoff',             permanent: false },
     ]
   },
 }
