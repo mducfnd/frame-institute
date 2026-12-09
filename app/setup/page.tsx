@@ -40,7 +40,8 @@ const CSS = `
   @keyframes suDraw { to { stroke-dashoffset: 0; } }
 
   .su-video { position: relative; margin-top: clamp(36px, 6vh, 64px); width: 100%; aspect-ratio: 16 / 9; background: #2F2F2F;
-    border-radius: clamp(12px, 1.4vw, 20px); overflow: hidden; box-shadow: 0 1px 0 #D9D5CC, 0 24px 60px -30px rgba(47,47,47,.45); }
+    border-radius: clamp(12px, 1.4vw, 20px); overflow: hidden; border: 1px solid #D9D5CC;   /* thin rule, as on the cards, so a light video frame doesn't melt into the page */
+    box-shadow: 0 24px 60px -34px rgba(47,47,47,.35); }
   .su-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .su-cap { margin: 14px 2px 0; color: #6B6862; font: 400 15px/1.5 'Red Hat Display', Inter, sans-serif; }
 
@@ -77,7 +78,7 @@ const CSS = `
     .su { padding-top: 104px; padding-left: 6vw; padding-right: 6vw; }
     .su-a { display: none; }
     .su h1 { font-size: clamp(36px, 11vw, 52px); }
-    .su-video { margin-left: -6vw; margin-right: -6vw; width: auto; border-radius: 0; box-shadow: none; }
+    .su-video { margin-left: -6vw; margin-right: -6vw; width: auto; border-radius: 0; border-width: 1px 0; box-shadow: none; }
     .su-steps li { grid-template-columns: 48px minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { .su-a .k, .su-a .l { animation: none; stroke-dashoffset: 0; } }
