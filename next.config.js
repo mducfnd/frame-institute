@@ -23,6 +23,13 @@ const nextConfig = {
         ],
       },
       {
+        // the unlisted setup page clients are pointed to from their Setup Package guide
+        source: '/setup',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
         source: '/companion/:path*',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
