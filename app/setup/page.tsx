@@ -39,10 +39,11 @@ const CSS = `
   .su-a .w { stroke-dasharray: 0 1; }
   @keyframes suDraw { to { stroke-dashoffset: 0; } }
 
-  .su-video { position: relative; margin-top: clamp(36px, 6vh, 64px); width: 100%; aspect-ratio: 16 / 9; background: #2F2F2F;
-    border-radius: clamp(12px, 1.4vw, 20px); overflow: hidden; border: 1px solid #D9D5CC;   /* thin rule, as on the cards, so a light video frame doesn't melt into the page */
-    box-shadow: 0 24px 60px -34px rgba(47,47,47,.35); }
-  .su-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* the video sits in a charcoal frame, so its light title card stands apart from the paper page */
+  .su-video { margin-top: clamp(36px, 6vh, 64px); padding: clamp(10px, 1.1vw, 16px); background: #2F2F2F;
+    border-radius: clamp(16px, 1.8vw, 26px); box-shadow: 0 30px 70px -40px rgba(47,47,47,.6); }
+  .su-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #2F2F2F; border-radius: clamp(6px, .7vw, 10px); overflow: hidden; }
+  .su-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .su-cap { margin: 14px 2px 0; color: #6B6862; font: 400 15px/1.5 'Red Hat Display', Inter, sans-serif; }
 
   .su-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: 6vw; align-items: start;
@@ -78,7 +79,8 @@ const CSS = `
     .su { padding-top: 104px; padding-left: 6vw; padding-right: 6vw; }
     .su-a { display: none; }
     .su h1 { font-size: clamp(36px, 11vw, 52px); }
-    .su-video { margin-left: -6vw; margin-right: -6vw; width: auto; border-radius: 0; border-width: 1px 0; box-shadow: none; }
+    .su-video { padding: 8px; border-radius: 14px; box-shadow: none; }
+    .su-screen { border-radius: 6px; }
     .su-steps li { grid-template-columns: 48px minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { .su-a .k, .su-a .l { animation: none; stroke-dashoffset: 0; } }
@@ -119,13 +121,15 @@ export default function SetupPage() {
           </header>
 
           <div className="su-video">
-            <iframe
-              src={VIDEO}
-              title="FRAME Personas workspace setup"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
+            <div className="su-screen">
+              <iframe
+                src={VIDEO}
+                title="FRAME Personas workspace setup"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
           </div>
 
           <div className="su-body">
